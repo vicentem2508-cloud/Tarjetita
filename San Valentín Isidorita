@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6efe6;
+      --card:#ffb6c1;
+      --accent:#e84b3c;
+      --shadow: 0 12px 30px rgba(0,0,0,.12);
+    }
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      background:var(--bg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    .card{
+      width:min(720px, 86vw);
+      height:min(820px, 86vh);
+      background:var(--card);
+      border-radius:10px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      padding:48px 52px;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(44px, 6vw, 80px);
+      line-height: 0.95;
+      letter-spacing:-1px;
+      color:var(--accent);
+      font-weight:800;
+      max-width: 520px;
+    }
+    .sub{
+      margin-top: 10px;
+      color: rgba(0,0,0,.35);
+      font-weight:600;
+      font-size: 14px;
+    }
+    .btns{
+      position:absolute;
+      left:50%;
+      top:55%;
+      transform: translate(-50%,-50%);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:center;
+      user-select:none;
+    }
+    .btn{
+      border:0;
+      border-radius:8px;
+      padding:14px 34px;
+      font-weight:800;
+      cursor:pointer;
+      transition: transform .08s ease;
+    }
+    .btn:active{ transform: scale(.98); }
+    .yes{
+      background:var(--accent);
+      color:white;
+      font-size:16px;
+      letter-spacing:.3px;
+      box-shadow: 0 8px 18px rgba(232,75,60,.22);
+    }
+    .no{
+      background:white;
+      color: var(--accent);
+      font-weight:700;
+      padding:10px 20px;
+      font-size:14px;
+      border: 2px solid rgba(0,0,0,.12);
+    }
+
+    /* Botones YES extra que aparecen */
+    .yes-clone{
+      position:absolute;
+      background:var(--accent);
+      color:white;
+      border:0;
+      border-radius:8px;
+      padding:14px 34px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(232,75,60,.18);
+      animation: pop .12s ease-out;
+      user-select:none;
+    }
+    @keyframes pop{
+      from { transform: scale(.92); opacity:.3; }
+      to   { transform: scale(1); opacity:1; }
+    }
+
+    /* Sello con año */
+    .stamp{
+      position:absolute;
+      right:18px;
+      top:18px;
+      width:110px;
+      height:110px;
+      transform: rotate(2deg);
+      opacity:.95;
+    }
+
+    /* Pantalla final */
+    .overlay{
+      position:absolute; inset:0;
+      background: rgba(255,182,193,.92);
+      display:none;
+      place-items:center;
+      text-align:center;
+      padding: 40px;
+    }
+    .overlay.show{ display:grid; }
+    .overlay h2{
+      margin:0;
+      color:var(--accent);
+      font-size: clamp(34px, 4.5vw, 56px);
+      line-height:1.05;
+      font-weight:800;
+    }
+    .overlay p{
+      margin:14px 0 0;
+      color: rgba(0,0,0,.5);
+      font-weight:600;
+    }
+
+    /* Botón música flotante */
+    .music-btn{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      z-index:9999;
+      border:0;
+      border-radius:10px;
+      padding:12px 16px;
+      font-weight:800;
+      cursor:pointer;
+      background:white;
+      color: var(--accent);
+      border: 2px solid rgba(0,0,0,.12);
+      box-shadow: 0 10px 20px rgba(0,0,0,.10);
+      user-select:none;
+    }
+    .music-btn:active{ transform: scale(.98); }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <!-- sello (año editable) -->
+    <svg class="stamp" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="stamp">
+      <path d="M60 6 C64 12,72 10,76 14 C80 18,78 26,82 30 C86 34,94 32,98 36
+               C102 40,100 48,104 52 C108 56,116 54,114 60 C112 66,104 64,102 70
+               C100 76,108 84,104 88 C100 92,92 90,88 94 C84 98,86 106,80 108
+               C74 110,68 104,60 114 C52 104,46 110,40 108 C34 106,36 98,32 94
+               C28 90,20 92,16 88 C12 84,20 76,18 70 C16 64,8 66,6 60
+               C4 54,12 56,16 52 C20 48,18 40,22 36 C26 32,34 34,38 30
+               C42 26,40 18,44 14 C48 10,56 12,60 6 Z"
+            fill="#fff2d8" stroke="#f3d6b8" stroke-width="3"/>
+      <rect x="28" y="28" width="64" height="64" rx="10" fill="none" stroke="#f0caa8" stroke-width="2"/>
+      <path d="M40 56c6-10 14-10 20 0c6-10 14-10 20 0" fill="none" stroke="#e84b3c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M48 74c8 10 16 10 24 0" fill="none" stroke="#e84b3c" stroke-width="3" stroke-linecap="round"/>
+      <text id="yearText" x="60" y="105" text-anchor="middle"
+            font-family="Inter, system-ui, Segoe UI, Arial" font-size="14" fill="#333" font-weight="800">2026</text>
+    </svg>
+
+    <h1 id="title">Will you<br>be my<br>valentine?</h1>
+    <div class="sub" id="sub">Isidora Goicochea 💌</div>
+
+    <div class="btns" id="btns">
+      <button class="btn yes" id="yesBtn">YES!</button>
+      <button class="btn no" id="noBtn">no</button>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div>
+        <h2 id="finalTitle">SII, sabia que tomarías la desición correcta jeje! 💖</h2>
+        <p id="finalSub">Te amo mucho mi vida hermosa. Feliz San Valentín ✨</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón música -->
+  <button id="musicBtn" class="music-btn">🎵 Música</button>
+
+  <!-- Reproductor oculto (YouTube) -->
+  <iframe
+    id="ytPlayer"
+    width="1"
+    height="1"
+    style="position:fixed; left:-9999px; top:-9999px;"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen
+  ></iframe>
+
+  <script>
+    // Lee nombre y año desde la URL: ?name=Isidora%20Goicochea&year=2026
+    const params = new URLSearchParams(location.search);
+    const name = (params.get("name") || "").trim();
+    const year = (params.get("year") || "2026").trim();
+
+    const title = document.getElementById("title");
+    const sub = document.getElementById("sub");
+    const yearText = document.getElementById("yearText");
+
+    if (name) sub.textContent = `for ${name} 💌`;
+    yearText.textContent = year || "2026";
+
+    const card = document.getElementById("card");
+    const btns = document.getElementById("btns");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const overlay = document.getElementById("overlay");
+    const finalTitle = document.getElementById("finalTitle");
+
+    // ===== Música: YouTube embed (Justin Bieber - One Less Lonely Girl) =====
+    const musicBtn = document.getElementById("musicBtn");
+    const ytPlayer = document.getElementById("ytPlayer");
+    const videoId = "XCO0xgQcOwI"; // One Less Lonely Girl (YouTube)
+
+    function startMusic(){
+      // Seteamos el src solo una vez (si no, se reinicia)
+      if (!ytPlayer.src) {
+        ytPlayer.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&controls=0`;
+        musicBtn.textContent = "🎵 Música: ON";
+      }
+    }
+    musicBtn.addEventListener("click", startMusic);
+
+    // ===== Interacción NO / YES =====
+
+    // Mueve el NO a una posición aleatoria (dentro de la tarjeta)
+    function moveNo(){
+      const cardRect = card.getBoundingClientRect();
+      const noRect = noBtn.getBoundingClientRect();
+
+      const pad = 20;
+      const maxX = cardRect.width - noRect.width - pad;
+      const maxY = cardRect.height - noRect.height - pad;
+
+      const x = Math.max(pad, Math.random() * maxX);
+      const y = Math.max(pad, Math.random() * maxY);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    // Crea un YES extra en una zona central (para que se vea como tus fotos)
+    function spawnYes(){
+      const cardRect = card.getBoundingClientRect();
+
+      // zona "media-baja" parecida al ejemplo
+      const zoneLeft = cardRect.width * 0.18;
+      const zoneRight = cardRect.width * 0.82;
+      const zoneTop = cardRect.height * 0.45;
+      const zoneBot = cardRect.height * 0.80;
+
+      const x = zoneLeft + Math.random() * (zoneRight - zoneLeft);
+      const y = zoneTop + Math.random() * (zoneBot - zoneTop);
+
+      const b = document.createElement("button");
+      b.className = "yes-clone";
+      b.textContent = "YES!";
+      b.style.left = `${x}px`;
+      b.style.top = `${y}px`;
+
+      // Al apretar cualquier YES, gana
+      b.addEventListener("click", onYes);
+      card.appendChild(b);
+    }
+
+    function onYes(){
+      // arrancar música al aceptar (gesto del usuario, no se bloquea)
+      startMusic();
+
+      overlay.classList.add("show");
+      finalTitle.textContent = name ? `¡Sii, ${name}! 💖` : "¡Sii! 💖";
+    }
+
+    // Interacción: el NO se escapa al pasar el mouse o intentar click
+    noBtn.addEventListener("mouseenter", () => { moveNo(); spawnYes(); });
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNo(); spawnYes(); spawnYes(); });
+
+    yesBtn.addEventListener("click", onYes);
+  </script>
+</body>
+</html>
